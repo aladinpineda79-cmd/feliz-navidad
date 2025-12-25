@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Navidad</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#ffe6ee, #ffd1dc);
+  overflow: hidden;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* TARJETA */
+.card {
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 20px;
+  padding: 30px 20px;
+  width: 85%;
+  max-width: 420px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  z-index: 2;
+}
+
+/* TEXTO */
+h1 {
+  color: #d63447;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 18px;
+  color: #333;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* COPOS DE NIEVE */
+.snow {
+  position: fixed;
+  top: -10px;
+  font-size: 16px;
+  opacity: 0.8;
+  animation: snowFall linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes snowFall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* CORAZONES FLOTANTES */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  opacity: 0.5;
+  animation: heartFloat linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes heartFloat {
+  to {
+    transform: translateY(-120vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <div style="font-size:32px;">🎄✨</div>
+
+    <h1>Feliz Navidad, Oriana </h1>
+
+    <p>
+      Espero que estas fiestas te regalen calma,<br>
+      sonrisas sinceras y momentos lindos ✨<br><br>
+      Que hoy sea un día bonito para ti 😊
+    </p>
+
+    <div style="font-size:26px; margin-top:20px;">❄️  ❄️</div>
+  </div>
+</div>
+
+<script>
+/* ❄️ COPOS DE NIEVE */
+for (let i = 0; i < 30; i++) {
+  const s = document.createElement("div");
+  s.className = "snow";
+  s.textContent = "❄️";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDuration = (Math.random() * 5 + 6) + "s";
+  s.style.fontSize = (Math.random() * 10 + 12) + "px";
+  document.body.appendChild(s);
+}
+
+/* ❤️ CORAZONES FLOTANTES */
+for (let i = 0; i < 14; i++) {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (Math.random() * 6 + 8) + "s";
+  h.style.fontSize = (Math.random() * 10 + 14) + "px";
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
